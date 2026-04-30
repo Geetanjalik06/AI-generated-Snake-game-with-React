@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+@theme {
+  --font-mono: "VT323", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#000] text-[#0f0] font-mono overflow-x-hidden;
+    background-image: 
+      radial-gradient(ellipse at center, rgba(16, 16, 16, 1) 0%, rgba(0, 0, 0, 1) 100%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-blend-mode: overlay;
+  }
+
+  ::selection {
+    @apply bg-pink-500 text-white;
+  }
+}
+
+@layer utilities {
+  .glitch-cyan {
+    text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff;
+    animation: glitch 1s infinite linear alternate-reverse;
+  }
+
+  .glitch-magenta {
+    text-shadow: 2px 0 #00ffff, -2px 0 #ff00ff;
+    animation: glitch 0.8s infinite linear alternate;
+  }
+
+  .scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+      to bottom,
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: scanline 10s linear infinite;
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(4px); }
+  }
+
+  .crt-flicker {
+    animation: flicker 0.15s infinite;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 0.97; }
+    5% { opacity: 0.95; }
+    10% { opacity: 0.9; }
+    15% { opacity: 0.93; }
+    20% { opacity: 0.98; }
+    25% { opacity: 0.95; }
+    30% { opacity: 0.92; }
+    35% { opacity: 0.99; }
+    40% { opacity: 0.96; }
+    45% { opacity: 0.91; }
+    50% { opacity: 0.94; }
+    55% { opacity: 0.99; }
+    60% { opacity: 0.93; }
+    65% { opacity: 0.97; }
+    70% { opacity: 0.94; }
+    75% { opacity: 0.91; }
+    80% { opacity: 0.98; }
+    85% { opacity: 0.95; }
+    90% { opacity: 0.92; }
+    95% { opacity: 0.99; }
+    100% { opacity: 1; }
+  }
+
+  .screen-tear {
+    animation: tear 3s infinite linear;
+  }
+
+  @keyframes tear {
+    0% { clip-path: inset(0 0 0 0); }
+    10% { clip-path: inset(10% 0 85% 0); transform: translateX(-5px); }
+    11% { clip-path: inset(0 0 0 0); transform: translateX(0); }
+    50% { clip-path: inset(80% 0 15% 0); transform: translateX(5px); }
+    51% { clip-path: inset(0 0 0 0); transform: translateX(0); }
+    100% { clip-path: inset(0 0 0 0); }
+  }
+}
